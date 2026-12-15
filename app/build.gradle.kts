@@ -16,13 +16,19 @@ android {
         versionName = "1.0"
     }
 
+    // Khoá ký không nằm trong kho. GitHub Actions lấy nó từ mục bí mật KEYSTORE_BASE64
+    // và đưa đường dẫn qua biến SIGNING_KEYSTORE. Build trên máy mà không có khoá thì
+    // dùng khoá debug (cài được, nhưng không cài đè lên bản phát hành).
+    val releaseKeystore = System.getenv("SIGNING_KEYSTORE")?.let { file(it) }?.takeIf { it.exists() }
+
     signingConfigs {
-        // Khoá ký cố định để các bản build sau cài đè được lên bản cũ.
-        create("app") {
-            storeFile = file("signing.keystore")
-            storePassword = "chargemonitor"
-            keyAlias = "chargemonitor"
-            keyPassword = "chargemonitor"
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = releaseKeystore
+                storePassword = "chargemonitor"
+                keyAlias = "chargemonitor"
+                keyPassword = "chargemonitor"
+            }
         }
     }
 
@@ -31,10 +37,8 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("app")
-        }
-        debug {
-            signingConfig = signingConfigs.getByName("app")
+            signingConfig = if (releaseKeystore != null) signingConfigs.getByName("release")
+            else signingConfigs.getByName("debug")
         }
     }
 

@@ -12,12 +12,16 @@ Màn hình gồm:
 
 ## Cài lên điện thoại
 
-1. Trên điện thoại, mở trang kho này trên GitHub (đăng nhập GitHub vì kho để riêng tư), vào **Releases**, tải file `ChargeMonitor-…apk` của bản mới nhất.
+1. Trên điện thoại, mở link tải bản mới nhất: https://github.com/dangtqt06/charging-monitor/releases/latest/download/ChargeMonitor.apk
 2. Mở file vừa tải. ColorOS sẽ hỏi có cho phép cài app từ nguồn này không: chọn cho phép.
 3. Mở app, cho phép thông báo nếu muốn app ghi liên tục cả khi tắt màn hình.
 4. Trên ColorOS nên làm thêm: **Cài đặt > Ứng dụng > Charge Monitor > Mức sử dụng pin**, bật **Cho phép hoạt động nền** (và **Tự khởi chạy** nếu có). Không bật thì ColorOS có thể tắt app giữa chừng.
 
 Bản cập nhật sau cài đè lên bản cũ được, vì mọi bản đều ký cùng một khoá.
+
+## Khoá ký app
+
+Khoá ký không nằm trong kho. Nó được cất trong **Settings > Secrets and variables > Actions** của kho, tên `KEYSTORE_BASE64` (file keystore mã hoá base64). Giữ một bản sao khoá này ở chỗ an toàn: mất khoá thì bản build sau không cài đè được lên bản cũ, phải gỡ app rồi cài lại.
 
 ## App chạy khi nào
 

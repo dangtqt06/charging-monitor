@@ -12,30 +12,45 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Check signing key
+        id: key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::Chưa có mục bí mật KEYSTORE_BASE64, bỏ qua lần build này."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+            echo "SIGNING_KEYSTORE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v4
+        if: steps.key.outputs.ok == 'true'
 
       - uses: actions/setup-java@v4
+        if: steps.key.outputs.ok == 'true'
         with:
           distribution: temurin
           java-version: "17"
 
       - uses: gradle/actions/setup-gradle@v4
+        if: steps.key.outputs.ok == 'true'
 
       - name: Build release APK
+        if: steps.key.outputs.ok == 'true'
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease -PversionCode=${{ github.run_number }}
-          cp app/build/outputs/apk/release/app-release.apk ChargeMonitor-${{ github.run_number }}.apk
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ChargeMonitor-apk
-          path: ChargeMonitor-*.apk
+          cp app/build/outputs/apk/release/app-release.apk ChargeMonitor.apk
 
       - name: Publish release
+        if: steps.key.outputs.ok == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
           name: Charge Monitor bản ${{ github.run_number }}
-          files: ChargeMonitor-*.apk
+          body: "Link tải luôn trỏ tới bản mới nhất: https://github.com/${{ github.repository }}/releases/latest/download/ChargeMonitor.apk"
+          files: ChargeMonitor.apk
           make_latest: true

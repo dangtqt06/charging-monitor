@@ -7,3 +7,6 @@ local.properties
 .DS_Store
 captures/
 .kotlin/
+*.keystore
+*.jks
+keystore-base64.txt
