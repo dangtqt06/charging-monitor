@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Vòng cung đồng hồ -->
+    <path android:strokeColor="#FF262626" android:strokeWidth="5" android:strokeLineCap="round"
+        android:pathData="M37.3,70.7 A23.6,23.6 0 1,1 70.7,70.7" />
+    <path android:strokeColor="#FF5DCAA5" android:strokeWidth="5" android:strokeLineCap="round"
+        android:pathData="M37.3,70.7 A23.6,23.6 0 0,1 54,30.4" />
+    <!-- Tia sét -->
+    <path android:fillColor="#FFEFEFEF"
+        android:pathData="M56,40 L46,56 L53,56 L51,68 L62,51 L55,51 Z" />
+</vector>
