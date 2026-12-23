@@ -32,7 +32,8 @@ Khoá ký không nằm trong kho. Nó được cất trong **Settings > Secrets 
 ## Đọc số liệu cho đúng
 
 - Mọi con số do chip quản lý pin của máy báo lên, app không tự đo.
-- **Công suất đo ở pin**, sau mạch sạc trong máy. Vì vậy nó thường thấp hơn số ghi trên củ sạc (ví dụ củ 80 W, app báo khoảng 50 đến 70 W lúc cao nhất), và giảm dần khi pin gần đầy. Đó là bình thường.
+- **Công suất là phần thực sự nạp vào pin** (dòng vào pin nhân điện áp pin). Màn hình trên củ sạc (ví dụ Ugreen) đo ở đầu ra củ sạc, nên luôn cao hơn: phần chênh gồm hao hụt trên dây, hao hụt ở mạch sạc trong máy và điện máy đang dùng (màn hình sáng, app chạy). Chênh 15 đến 25% là bình thường, ví dụ củ báo 47 W thì vào pin khoảng 36 đến 40 W.
+- Nếu máy cho đọc số ở cổng sạc, app hiện thêm dòng "Từ cổng sạc" dưới đồng hồ để so trực tiếp với củ sạc. Nhiều máy chặn số này với app thường.
 - **Nhiệt độ là nhiệt độ pin**, không phải nhiệt độ CPU. Android không cho app thường đọc nhiệt độ CPU.
 - **Độ chai pin là số ước tính.** App cộng dồn dòng điện nạp vào trong một lần sạc liền từ 15% pin trở lên, rồi suy ra dung lượng đầy. Càng nhiều lần đo, số càng ổn định. Nếu máy không báo dung lượng thiết kế, nhập con số này trong Cài đặt (nút bánh răng).
 - **Số chu kỳ sạc** chỉ có trên Android 14 trở lên, và chỉ khi máy chịu báo.

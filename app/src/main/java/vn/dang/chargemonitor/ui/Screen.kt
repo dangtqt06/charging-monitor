@@ -107,6 +107,7 @@ fun ChargeScreen() {
             peakW = st.peakW,
             volts = snap?.voltageV ?: 0f,
             amps = liveA,
+            inputW = if (st.charging) snap?.inputW else null,
             modifier = Modifier.padding(horizontal = 12.dp),
         )
 
@@ -116,7 +117,7 @@ fun ChargeScreen() {
         HealthCard(st.health)
 
         Text(
-            "Số liệu do chip quản lý pin của máy báo lên. Công suất đo ở pin nên thường thấp hơn số ghi trên củ sạc.",
+            "Công suất ở đây là phần thực sự nạp vào pin, do chip quản lý pin báo lên. Củ sạc hiện công suất ở đầu ra của nó, gồm cả hao hụt trên dây, mạch sạc trong máy và phần máy đang dùng, nên thường cao hơn khoảng 15 đến 25%.",
             style = ts(11.sp, C.Axis2),
             modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
         )
@@ -221,7 +222,7 @@ private fun StatGrid(st: SessionState) {
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             StatCard(
-                "Công suất đỉnh", if (st.peakW > 0) Fmt.num(st.peakW) else "—", if (st.peakW > 0) "W" else "",
+                "Đỉnh vào pin", if (st.peakW > 0) Fmt.num(st.peakW) else "—", if (st.peakW > 0) "W" else "",
                 if (st.peakMs > 0) "lúc ${Fmt.clock(st.peakMs)}" else "Chưa có",
                 Modifier.weight(1f),
             )
@@ -377,6 +378,15 @@ private fun SettingsDialog(charging: Boolean, onDismiss: () -> Unit) {
                     else "Máy không báo số này. Bạn xem thông số pin của máy rồi nhập vào.",
                     style = ts(11.sp, C.Axis),
                 )
+                val raw = SessionStore.state.value.snapshot
+                if (raw != null) {
+                    Text(
+                        "Số thô: dòng ${raw.rawCurrent} (${raw.currentUnit.ifEmpty { "chưa rõ đơn vị" }}), " +
+                            "điện áp ${Fmt.num(raw.voltageV, 3)} V (${if (raw.voltageSource == "sysfs") "đọc trực tiếp" else "bản tin pin"}), " +
+                            "cổng sạc ${raw.inputW?.let { Fmt.num(it) + " W" } ?: "máy không cho đọc"}",
+                        style = ts(11.sp, C.Axis),
+                    )
+                }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text("Thông báo khi sạc", style = ts(14.sp, C.Text))

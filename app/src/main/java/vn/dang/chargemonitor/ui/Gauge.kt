@@ -35,7 +35,7 @@ private const val SWEEP_DEG = 270f
 
 /** Đồng hồ cung 270° từ 0 đến 100 W, vạch mỗi 2 W, chấm cam là công suất đỉnh. */
 @Composable
-fun PowerGauge(powerW: Float, peakW: Float, volts: Float, amps: Float, modifier: Modifier = Modifier) {
+fun PowerGauge(powerW: Float, peakW: Float, volts: Float, amps: Float, inputW: Float? = null, modifier: Modifier = Modifier) {
     val p by animateFloatAsState(powerW, tween(700), label = "power")
     val v by animateFloatAsState(volts, tween(700), label = "volt")
     val a by animateFloatAsState(amps, tween(700), label = "amp")
@@ -91,12 +91,15 @@ fun PowerGauge(powerW: Float, peakW: Float, volts: Float, amps: Float, modifier:
             }
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-            Text("Công suất hiện tại", style = ts(13.sp, C.Label))
+            Text("Công suất vào pin", style = ts(13.sp, C.Label))
             Row {
                 Text(Fmt.num(p), style = ts(60.sp, C.Text, FontWeight.Medium, (-1.5).sp), modifier = Modifier.alignByBaseline())
                 Text(" W", style = ts(20.sp, C.Label), modifier = Modifier.alignByBaseline())
             }
             Text("${Fmt.num(v, 2)} V · ${Fmt.num(a, 2)} A", style = ts(14.sp, C.Label))
+            if (inputW != null) {
+                Text("Từ cổng sạc ${Fmt.num(inputW)} W", style = ts(12.sp, C.Axis))
+            }
         }
     }
 }

@@ -13,7 +13,7 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = (project.findProperty("versionCode") as String?)?.toIntOrNull() ?: 1
-        versionName = "1.0"
+        versionName = "1.1"
     }
 
     // Khoá ký không nằm trong kho. GitHub Actions lấy nó từ mục bí mật KEYSTORE_BASE64
